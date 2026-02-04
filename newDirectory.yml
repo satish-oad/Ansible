@@ -1,0 +1,16 @@
+---
+- name: Making a directory
+  hosts: local
+  tasks:
+    - name: Create a new directory named 'new_directory' in the home folder
+      file:
+        path: "{{ ansible_env.HOME }}/ansible/new_directory"
+        state: directory
+        mode: '0755'
+      
+    - name: create a sample file in the new directory
+      file:
+        path: "{{ ansible_env.HOME }}/ansible/new_directory/sample.txt"
+        state: touch
+        mode: '0644'
+         

@@ -1,0 +1,23 @@
+---
+- name: Multi Folder with loops
+  hosts: local
+  vars:
+    folder_path: "{{ ansible_env.HOME}}/ansible/FoldersCreatedByLoops"
+    folders_name:
+      - folder1
+      - folder2
+      - folder 3
+
+  tasks:
+    - name: Ensure directory exists
+      file:
+        path: "{{ folder_path }}"
+        state: directory
+        mode: '0755'
+
+    - name: Create folders
+      file: 
+        path: "{{ folder_path }}/{{ item }}"
+        state: directory
+        mode: "0755"
+      loop: "{{ folders_name}}"

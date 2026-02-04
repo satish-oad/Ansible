@@ -1,0 +1,22 @@
+---
+- name: Playbook using variables and loops
+  hosts: local
+  vars:
+    file_path: "{{ ansible_env.HOME }}/ansible/files"
+    file_names:
+      - file1.txt
+      - file2.txt
+      - file3.txt
+  tasks:
+    - name: ensure directory exists
+      file:
+        path: "{{ file_path }}"
+        state: directory
+        mode: '0755'
+        
+    - name: Create multiple files using loops
+      file:
+        path: "{{ file_path }}/{{ item }}"
+        state: touch
+        mode: '0644'
+      loop: "{{ file_names }}"

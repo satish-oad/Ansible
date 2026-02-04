@@ -1,0 +1,9 @@
+---
+- name: Create a file using environment path
+  hosts: local
+  tasks:
+    - name: Create ansible_file.txt
+      file:
+        path: "{{ ansible_env.HOME }}/ansible_file.txt"
+        state: touch
+        mode: '0644'
